@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شاشة العرض - المسابقة العلمية</title>
+
+  <link rel="stylesheet" href="/assets/styles.css?v=ready-100-v5">
+
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: auto !important;
+      min-height: 100% !important;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body.display-body {
+      position: relative !important;
+      height: auto !important;
+      min-height: 100vh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      touch-action: pan-y !important;
+    }
+
+    .display-shell {
+      width: 100%;
+      min-height: 100vh !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      padding-bottom: 80px;
+      box-sizing: border-box;
+    }
+
+    .display-header {
+      position: relative !important;
+      top: auto !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
+    .display-main {
+      height: auto !important;
+      min-height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      align-items: flex-start !important;
+    }
+
+    .display-card,
+    .display-side,
+    #mainDisplay,
+    #leaderboard,
+    .leaderboard {
+      height: auto !important;
+      min-height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
+    .display-side {
+      padding-bottom: 30px;
+    }
+
+    @media (max-width: 900px) {
+      .display-main {
+        display: block !important;
+      }
+
+      .display-card,
+      .display-side {
+        width: 100% !important;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="display-body">
+  <div class="display-shell">
+    <header class="display-header">
+      <div>
+        <div class="logo-badge" id="displayBrand">
+          <span class="logo-dot"></span>
+          <span id="displayCollege">كلية تكنولوجيا الحاسوب والمعلومات</span>
+        </div>
+
+        <h2 id="displayTitle" style="margin-top:10px">
+          مسابقة اليوم العلمي
+        </h2>
+      </div>
+
+      <div class="status-pill">
+        <span class="live"></span>
+        <span id="phaseText">متصل</span>
+      </div>
+    </header>
+
+    <main class="display-main">
+      <section class="display-card" id="mainDisplay"></section>
+
+      <aside class="display-card display-side">
+        <h3>لوحة الترتيب</h3>
+        <div id="leaderboard" class="leaderboard"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/js/display.js?v=ready-100-v5"></script>
+</body>
+</html>

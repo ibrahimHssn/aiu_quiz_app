@@ -1,0 +1,20 @@
+[
+  {
+    "category": "Programming",
+    "text": "ما هي نتيجة تنفيذ الكود: console.log(typeof null) في JavaScript؟",
+    "options": ["null", "object", "undefined", "boolean"],
+    "correctIndex": 1,
+    "timeLimit": 25,
+    "points": 100,
+    "explanation": "في JavaScript القيمة null لها typeof يساوي object لأسباب تاريخية في اللغة."
+  },
+  {
+    "category": "Networking",
+    "text": "أي بروتوكول يستخدم غالبا لتحويل اسم النطاق مثل example.com إلى عنوان IP؟",
+    "options": ["HTTP", "DNS", "FTP", "SMTP"],
+    "correctIndex": 1,
+    "timeLimit": 20,
+    "points": 100,
+    "explanation": "DNS هو النظام المسؤول عن ترجمة أسماء النطاقات إلى عناوين IP."
+  }
+]

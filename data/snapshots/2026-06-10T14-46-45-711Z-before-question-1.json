@@ -1,0 +1,151 @@
+{
+  "settings": {
+    "eventTitle": "مسابقة اليوم العلمي",
+    "collegeName": "كلية تكنولوجيا الحاسوب والمعلومات",
+    "strictDisconnect": false,
+    "leaderboardSize": 10,
+    "shareMessage": "أنا {name} شاركت في {event} داخل {college} وحصلت على {score} نقطة والترتيب {rank}.",
+    "collegeLogoUrl": "",
+    "lockJoinAfterStart": true,
+    "requireStudentCode": false,
+    "maxPlayers": 120,
+    "disconnectGraceMs": 7000,
+    "enforceStudentRoster": false
+  },
+  "phase": "question",
+  "currentIndex": 0,
+  "activeQuestionId": "q_c6bfcb168e58c36a",
+  "startedAt": 1781102805711,
+  "endsAt": 1781102830711,
+  "questions": [
+    {
+      "id": "q_c6bfcb168e58c36a",
+      "category": "Programming",
+      "text": "ما هي نتيجة تنفيذ الكود: console.log(typeof null) في JavaScript؟",
+      "options": [
+        "null",
+        "object",
+        "undefined",
+        "boolean"
+      ],
+      "correctIndex": 1,
+      "timeLimit": 25,
+      "points": 100,
+      "explanation": "في JavaScript القيمة null لها typeof يساوي object لأسباب تاريخية في اللغة."
+    },
+    {
+      "id": "q_05b0dd3c377e2a71",
+      "category": "Networking",
+      "text": "أي بروتوكول يستخدم غالبا لتحويل اسم النطاق مثل example.com إلى عنوان IP؟",
+      "options": [
+        "HTTP",
+        "DNS",
+        "FTP",
+        "SMTP"
+      ],
+      "correctIndex": 1,
+      "timeLimit": 20,
+      "points": 100,
+      "explanation": "DNS هو النظام المسؤول عن ترجمة أسماء النطاقات إلى عناوين IP."
+    },
+    {
+      "id": "q_3f3daaef042632f5",
+      "category": "Database",
+      "text": "ما نوع العلاقة بين جدول الطلاب وجدول المواد إذا كان الطالب يستطيع دراسة أكثر من مادة والمادة يدرسها أكثر من طالب؟",
+      "options": [
+        "واحد إلى واحد",
+        "واحد إلى متعدد",
+        "متعدد إلى متعدد",
+        "لا توجد علاقة"
+      ],
+      "correctIndex": 2,
+      "timeLimit": 30,
+      "points": 120,
+      "explanation": "هذه علاقة متعدد إلى متعدد وتحتاج عادة إلى جدول وسيط."
+    },
+    {
+      "id": "q_c1f088f7c5f9ca81",
+      "category": "Cyber Security",
+      "text": "ما الهدف الأساسي من استخدام التشفير Encryption؟",
+      "options": [
+        "زيادة سرعة الشبكة",
+        "حماية سرية البيانات",
+        "حذف الفيروسات",
+        "ضغط الملفات فقط"
+      ],
+      "correctIndex": 1,
+      "timeLimit": 20,
+      "points": 100,
+      "explanation": "التشفير يحافظ على سرية البيانات بحيث لا يفهمها إلا من يملك المفتاح المناسب."
+    },
+    {
+      "id": "q_0674657720bbc5cf",
+      "category": "AI",
+      "text": "أي مصطلح يصف تدريب نموذج على بيانات تحتوي على الإجابات الصحيحة مسبقا؟",
+      "options": [
+        "Unsupervised Learning",
+        "Supervised Learning",
+        "Reinforcement Learning",
+        "Clustering"
+      ],
+      "correctIndex": 1,
+      "timeLimit": 25,
+      "points": 100,
+      "explanation": "التعلم المراقب يستخدم بيانات تدريب تحتوي على المدخلات والنتائج الصحيحة."
+    }
+  ],
+  "players": {
+    "p_2f9b6d25bec5da65": {
+      "id": "p_2f9b6d25bec5da65",
+      "name": "معرص",
+      "team": "It",
+      "studentCode": "002",
+      "joinedAt": 1781102660874,
+      "lastSeen": 1781102791684,
+      "connected": true,
+      "kicked": false,
+      "totalScore": 0,
+      "correctCount": 0,
+      "answeredCount": 0,
+      "disqualifiedCount": 0,
+      "totalCorrectResponseMs": 0,
+      "lastCorrectAt": null,
+      "latencyMs": 0,
+      "violations": []
+    }
+  },
+  "answers": {
+    "q_c6bfcb168e58c36a": {}
+  },
+  "studentRoster": {},
+  "history": [
+    {
+      "at": 1781102660874,
+      "action": "join",
+      "playerId": "p_2f9b6d25bec5da65",
+      "name": "معرص",
+      "team": "It",
+      "studentCode": "002"
+    },
+    {
+      "at": 1781102795343,
+      "action": "startQuestion",
+      "questionId": "q_c6bfcb168e58c36a",
+      "index": 0
+    },
+    {
+      "at": 1781102799449,
+      "action": "startQuestion",
+      "questionId": "q_c6bfcb168e58c36a",
+      "index": 0
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-06-10T12:22:03Z",
+    "lastSnapshotAt": "2026-06-10T14:46:39.449Z"
+  },
+  "snapshot": {
+    "label": "before-question-1",
+    "createdAt": "2026-06-10T14:46:45.711Z"
+  }
+}

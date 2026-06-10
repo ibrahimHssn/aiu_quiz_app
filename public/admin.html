@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة الإدارة - المسابقة العلمية</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=pro-v6">
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <strong>لوحة إدارة المسابقة</strong>
+      <span class="muted" id="adminStatus">غير متصل</span>
+    </div>
+    <div class="controls" style="max-width:520px">
+      <a href="/display.html" target="_blank"><button class="secondary">فتح شاشة العرض</button></a>
+      <a href="/monitor.html" target="_blank"><button class="secondary">شاشة المراقبة</button></a>
+      <a href="/join.html" target="_blank"><button class="secondary">فتح دخول الطلاب</button></a>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="loginBox" class="card panel" style="max-width:480px;margin:80px auto">
+      <h2>دخول المنظم</h2>
+      <p class="muted">اكتب PIN الإدارة. القيمة الافتراضية في التشغيل الأول هي 1234 ويمكن تغييرها من أمر التشغيل.</p>
+      <label for="pinInput">PIN الإدارة</label>
+      <input id="pinInput" type="password" placeholder="1234">
+      <div style="height:12px"></div>
+      <button id="loginBtn" style="width:100%">دخول</button>
+      <p id="loginMsg" class="footer-note"></p>
+    </section>
+
+    <section id="adminApp" class="hidden">
+      <div class="grid three">
+        <div class="stat"><b id="statPlayers">0</b><span>المشاركون</span></div>
+        <div class="stat"><b id="statPhase">Lobby</b><span>حالة المسابقة</span></div>
+        <div class="stat"><b id="statQuestion">0/0</b><span>السؤال الحالي</span></div>
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="grid admin">
+        <aside>
+          <section class="card panel">
+            <h3>التحكم المباشر</h3>
+            <div id="currentPreview" class="notice"></div>
+            <div style="height:12px"></div>
+            <div class="controls">
+              <button id="startBtn" class="ok">بدء السؤال</button>
+              <button id="revealBtn" class="warn">إظهار الإجابة</button>
+              <button id="prevBtn" class="secondary">السابق</button>
+              <button id="nextBtn" class="secondary">التالي</button>
+              <button id="finishBtn" class="danger">إنهاء المسابقة</button>
+              <button id="addTimeBtn" class="secondary">+10 ثواني</button>
+              <button id="restartQuestionBtn" class="warn">إعادة السؤال</button>
+              <button id="cancelQuestionBtn" class="danger">إلغاء السؤال</button>
+              <button id="forceBackupBtn" class="secondary">نسخة احتياطية</button>
+            </div>
+          </section>
+
+          <section class="card panel">
+            <h3>روابط التشغيل المحلي</h3>
+            <label>رابط الطلاب على هذا الجهاز</label>
+            <div class="copy-box"><input id="joinUrl" readonly><button class="secondary" data-copy="joinUrl">نسخ</button></div>
+            <label>روابط الشبكة للطلاب</label>
+            <div id="networkLinks" class="footer-note"></div>
+            <div id="qrWrap" class="qr-wrap hidden">
+              <p class="muted">QR دخول الطلاب</p>
+              <img id="joinQr" alt="QR دخول الطلاب" class="join-qr">
+            </div>
+            <p class="notice warn">لو الطلاب على نفس شبكة Wi-Fi، استخدم رابط IP وليس localhost.</p>
+          </section>
+
+          <section class="card panel">
+            <h3>فحص جاهزية 100 طالب</h3>
+            <div id="diagnosticsBox" class="diagnostics-grid"></div>
+            <p class="footer-note">افتح هذه الصفحة قبل المسابقة وتأكد أن عدد المتصلين قريب من عدد الطلاب.</p>
+          </section>
+
+          <section class="card panel">
+            <h3>إعدادات عامة ومشاركة</h3>
+            <label>عنوان المسابقة</label><input id="eventTitleInput">
+            <label>اسم الكلية</label><input id="collegeNameInput">
+            <label>رسالة المشاركة النهائية</label>
+            <textarea id="shareMessageInput" placeholder="مثال: أنا {name} شاركت في {event} من {college} وحصلت على {score} نقطة والترتيب {rank}."></textarea>
+            <small>يمكنك استخدام: {name} {score} {rank} {event} {college}</small>
+            <label style="margin-top:12px">صورة الكلية / الشعار</label>
+            <input id="collegeImageInput" type="file" accept="image/*">
+            <div id="collegeImagePreviewWrap" class="college-preview-wrap hidden"><img id="collegeImagePreview" class="college-preview" alt="preview"></div>
+            <div class="controls" style="margin-top:10px">
+              <button id="clearCollegeImageBtn" class="secondary">إزالة الصورة</button>
+            </div>
+            <label><input id="strictDisconnectInput" type="checkbox" style="width:auto"> استبعاد الطالب من السؤال عند انقطاع الاتصال أو الخروج</label>
+            <label><input id="lockJoinAfterStartInput" type="checkbox" style="width:auto"> قفل دخول طلاب جدد بعد بدء المسابقة</label>
+            <label><input id="requireStudentCodeInput" type="checkbox" style="width:auto"> طلب كود الطالب لمنع التكرار</label>
+            <label><input id="enforceStudentRosterInput" type="checkbox" style="width:auto"> الدخول بأكواد موجودة في قائمة الطلاب فقط</label>
+            <label>الحد الأقصى للطلاب</label><input id="maxPlayersInput" type="number" min="1" max="1000" value="120">
+            <label>مهلة الانقطاع قبل الاستبعاد بالمللي ثانية</label><input id="disconnectGraceMsInput" type="number" min="1000" max="60000" value="7000">
+            <button id="saveSettingsBtn" class="secondary" style="width:100%;margin-top:10px">حفظ الإعدادات</button>
+          </section>
+        </aside>
+
+        <section>
+          <section class="card panel">
+            <div class="tabs">
+              <button class="tab active" data-tab="playersTab">الطلاب</button>
+              <button class="tab" data-tab="studentsTab">أكواد الطلاب</button>
+              <button class="tab" data-tab="questionsTab">الأسئلة</button>
+              <button class="tab" data-tab="analyticsTab">تحليل الأسئلة</button>
+              <button class="tab" data-tab="resultsTab">النتائج</button>
+              <button class="tab" data-tab="dangerTab">إعادة ضبط</button>
+            </div>
+
+            <div id="playersTab" class="tabPage">
+              <h3>المشاركون والإجابات</h3>
+              <div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الفريق</th><th>الكود</th><th>الحالة</th><th>النقاط</th><th>إجابة السؤال الحالي</th><th>إجراءات</th></tr></thead><tbody id="playersBody"></tbody></table></div>
+            </div>
+
+            <div id="studentsTab" class="tabPage hidden">
+              <h3>قائمة الطلاب الرسمية</h3>
+              <p class="notice ok">الصيغة: code,name,team — مثال: 001,أحمد محمد,كلية تكنولوجيا الحاسوب</p>
+              <textarea id="studentRosterText" class="ltr" placeholder="code,name,team&#10;001,Ahmed Mohamed,Computer College&#10;002,Sara Ali,Computer College"></textarea>
+              <div class="controls" style="margin-top:10px">
+                <button id="importRosterBtn" class="ok">استيراد قائمة الطلاب</button>
+                <a id="downloadStudentsTemplate" href="#"><button class="secondary">تحميل قالب الطلاب CSV</button></a>
+                <button id="clearRosterBtn" class="danger">مسح قائمة الطلاب</button>
+              </div>
+              <hr>
+              <h3>الأكواد وحالة الدخول</h3>
+              <div class="table-wrap"><table><thead><tr><th>الكود</th><th>الاسم</th><th>الفريق/الكلية</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="studentRosterBody"></tbody></table></div>
+            </div>
+
+            <div id="questionsTab" class="tabPage hidden">
+              <h3>إدارة الأسئلة</h3>
+              <div class="grid two">
+                <div>
+                  <div id="questionFormMode" class="notice ok">وضع إضافة سؤال جديد</div>
+                  <label>تصنيف السؤال</label><input id="qCategory" placeholder="Programming">
+                  <label>نص السؤال</label><textarea id="qText" placeholder="اكتب السؤال هنا"></textarea>
+                  <label>الاختيارات - كل اختيار في سطر</label><textarea id="qOptions" placeholder="اختيار 1&#10;اختيار 2&#10;اختيار 3&#10;اختيار 4"></textarea>
+                  <label>رقم الإجابة الصحيحة 1-6</label><input id="qCorrect" type="number" min="1" max="6" value="1">
+                  <label>وقت السؤال بالثواني</label><input id="qTime" type="number" min="5" value="30">
+                  <label>النقاط الأساسية</label><input id="qPoints" type="number" min="1" value="100">
+                  <label>شرح الإجابة اختياري</label><textarea id="qExplanation" placeholder="يظهر بعد انتهاء السؤال"></textarea>
+                  <div class="controls" style="margin-top:10px">
+                    <button id="addQuestionBtn">إضافة السؤال</button>
+                    <button id="cancelEditQuestionBtn" class="secondary hidden">إلغاء التعديل</button>
+                  </div>
+                </div>
+                <div>
+                  <h3>قائمة الأسئلة</h3>
+                  <div id="questionsList" class="leaderboard"></div>
+                </div>
+              </div>
+              <hr>
+              <h3>استيراد / تصدير الأسئلة JSON</h3>
+              <textarea id="questionsJson" class="ltr"></textarea>
+              <div class="controls" style="margin-top:10px">
+                <button id="exportQuestionsBtn" class="secondary">عرض JSON الحالي</button>
+                <button id="importQuestionsBtn" class="warn">استيراد JSON واستبدال الأسئلة</button>
+                <button id="importQuestionsCsvBtn" class="ok">استيراد CSV من نفس المربع</button>
+              </div>
+            </div>
+
+            <div id="analyticsTab" class="tabPage hidden">
+              <h3>تحليل الأسئلة</h3>
+              <p class="notice">هذا التحليل يساعدك تعرف السؤال السهل والصعب وأكثر اختيار خطأ بعد نهاية المسابقة.</p>
+              <div id="analyticsBox" class="leaderboard"></div>
+            </div>
+
+            <div id="resultsTab" class="tabPage hidden">
+              <h3>الترتيب النهائي / الحالي</h3>
+              <div id="adminLeaderboard" class="leaderboard"></div>
+              <hr>
+              <div class="controls">
+                <a id="downloadCsv" href="#"><button class="secondary">تحميل CSV</button></a>
+                <a id="downloadJson" href="#"><button class="secondary">تحميل JSON</button></a>
+                <a id="openReport" href="#" target="_blank"><button class="ok">تقرير PDF / طباعة</button></a>
+                <a id="downloadQuestionsTemplate" href="#"><button class="secondary">قالب أسئلة CSV</button></a>
+              </div>
+            </div>
+
+            <div id="dangerTab" class="tabPage hidden">
+              <h3>إعادة الضبط</h3>
+              <p class="notice bad">هذه الأزرار تغيّر بيانات المسابقة الحالية. استخدمها بحذر قبل بداية الفعالية فقط.</p>
+              <div class="controls">
+                <button id="resetQuizBtn" class="warn">إعادة المسابقة من البداية مع بقاء الطلاب</button>
+                <button id="resetPlayersBtn" class="danger">حذف الطلاب والإجابات</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/js/admin.js?v=pro-v6"></script>
+</body>
+</html>

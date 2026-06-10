@@ -1,0 +1,14 @@
+"use strict";
+const $ = id => document.getElementById(id);
+let token = localStorage.getItem('techQuizMonitorToken') || '';
+let timer = null;
+const letters = ['A','B','C','D','E','F'];
+function esc(s){return String(s??'').replace(/[&<>\"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));}
+async function post(path,data){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data||{})});const p=await r.json().catch(()=>({}));if(!r.ok)throw new Error(p.error||'خطأ');return p;}
+async function login(){try{const r=await post('/api/admin/login',{pin:$('monitorPin').value});token=r.token;localStorage.setItem('techQuizMonitorToken',token);$('monitorLogin').classList.add('hidden');$('monitorApp').classList.remove('hidden');render(r.state);start();}catch(e){$('monitorMsg').textContent=e.message;}}
+async function fetchState(){const r=await fetch(`/api/admin/state?token=${encodeURIComponent(token)}&t=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw new Error('invalid');return await r.json();}
+function currentAnswer(s,pid){const q=s.currentQuestion||(s.questions||[])[s.currentIndex];return q?((s.answers&&s.answers[q.id])||{})[pid]:null;}
+function render(s){if(!s)return;const d=s.diagnostics||{};$('monitorStatus').textContent='متصل';$('mActive').textContent=d.activePlayers??s.playersCount??0;$('mConnected').textContent=d.connectedPlayers??0;$('mStale').textContent=d.stalePlayers??0;const q=s.currentQuestion||(s.questions||[])[s.currentIndex]||{};const stats=s.stats||{};$('mAnswered').textContent=stats.answered??0;$('mQuestion').textContent=q.text?`السؤال ${s.currentIndex+1}: ${q.text}`:'لا يوجد سؤال مفتوح';$('mQuestionStats').innerHTML=`الحالة: ${esc(s.phase)} | أجابوا: ${stats.answered??0} | مستبعدين: ${stats.disqualified??0} | المتصلون: ${d.connectedPlayers??0}`;$('mPlayers').innerHTML=(s.players||[]).map(p=>{const a=currentAnswer(s,p.id);let ans='لم يجب';if(a){if(a.disqualified)ans='DQ';else ans=`${letters[a.optionIndex]||a.optionIndex} - ${a.isCorrect?'صحيح':'خطأ'}`;}return `<tr><td>${esc(p.name)}</td><td class="ltr">${esc(p.studentCode||'')}</td><td>${p.connected?'<span class="tag ok">متصل</span>':'<span class="tag warn">غير متصل</span>'}</td><td>${ans}</td><td>${p.totalScore||0}</td></tr>`;}).join('')||'<tr><td colspan="5">لا يوجد طلاب.</td></tr>';}
+function start(){if(timer)clearInterval(timer);timer=setInterval(async()=>{try{render(await fetchState());}catch(e){$('monitorStatus').textContent='انقطع الاتصال';}},1000)}
+$('monitorLoginBtn').addEventListener('click',login);$('monitorPin').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+(async()=>{if(token){try{$('monitorLogin').classList.add('hidden');$('monitorApp').classList.remove('hidden');render(await fetchState());start();}catch{localStorage.removeItem('techQuizMonitorToken');token='';$('monitorPin').value='1234';}}else $('monitorPin').value='1234';})();

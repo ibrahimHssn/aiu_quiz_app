@@ -1,0 +1,3 @@
+category,question,A,B,C,D,correct,timeLimit,points,explanation
+Cyber Security,What does HTTPS protect?,Speed,Confidentiality,Screen brightness,Storage,B,30,100,HTTPS encrypts the connection.
+AI,Supervised learning uses data with?,No labels,Correct answers,Only images,No training,B,25,100,Supervised learning uses labeled examples.

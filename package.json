@@ -1,0 +1,22 @@
+{
+  "name": "tech-quiz-local",
+  "version": "1.1.0-pro-v6",
+  "description": "Local live MCQ quiz system for Faculty of Computer Technology and Information scientific day",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:custom-pin": "ADMIN_PIN=2026 node server.js",
+    "load-test:100": "node scripts/load-test-100.js",
+    "load-test:150": "STUDENTS=150 node scripts/load-test-100.js"
+  },
+  "keywords": [
+    "quiz",
+    "local-server",
+    "mcq",
+    "sse",
+    "education"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}

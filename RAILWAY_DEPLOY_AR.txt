@@ -1,0 +1,11 @@
+طريقة الرفع على Railway:
+1) ارفع محتويات هذا المجلد على GitHub Repository.
+2) Railway > New Project > Deploy from GitHub Repo.
+3) من Variables أضف:
+   ADMIN_PIN=9876
+4) من Settings > Generate Domain.
+5) روابط الاستخدام:
+   /join.html للطلاب
+   /display.html للشاشة
+   /admin.html للإدارة
+ملاحظة: لا ترفع الملف ZIP نفسه إلى GitHub؛ ارفع محتويات المجلد.

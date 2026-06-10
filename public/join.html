@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دخول الطالب - المسابقة العلمية</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=pro-v6">
+</head>
+<body>
+  <main class="hero">
+    <section class="card join-card">
+      <div class="logo-badge" id="joinBrand"><span class="logo-dot"></span><span id="collegeName">كلية تكنولوجيا الحاسوب والمعلومات</span></div>
+      <h1 id="eventTitle">مسابقة اليوم العلمي</h1>
+      <p class="muted">ادخل اسمك وكود الطالب أو رقم المقعد، ثم انتظر بدء السؤال من شاشة العرض.</p>
+      <div class="notice warn" style="margin:12px 0;text-align:right">تعليمات مهمة: لا تحدث الصفحة أثناء السؤال، لا تخرج من التطبيق، لا تفتح أكثر من تبويب، واستخدم نفس الجهاز حتى نهاية المسابقة.</div>
+
+      <div id="joinFormBox">
+        <label for="studentName">اسم الطالب أو الفريق</label>
+        <input id="studentName" autocomplete="name" placeholder="مثال: أحمد محمد / فريق البرمجة">
+        <label for="studentTeam">القسم أو الفريق اختياري</label>
+        <input id="studentTeam" placeholder="مثال: تقنية معلومات">
+        <label for="studentCode">كود الطالب / رقم المقعد اختياري</label>
+        <input id="studentCode" inputmode="numeric" autocomplete="off" placeholder="مثال: 001">
+        <div style="height:14px"></div>
+        <button id="joinBtn" style="width:100%">دخول المسابقة</button>
+        <p class="footer-note">تنبيه: أثناء السؤال، الخروج من الصفحة أو تغيير التطبيق قد يؤدي إلى استبعادك من هذا السؤال.</p>
+      </div>
+
+      <div id="playerApp" class="hidden">
+        <div class="notice ok" id="welcomeBox"></div>
+        <div style="height:16px"></div>
+        <div id="playerContent"></div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/player.js?v=pro-v6"></script>
+</body>
+</html>
